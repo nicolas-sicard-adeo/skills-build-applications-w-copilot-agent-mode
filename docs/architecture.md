@@ -47,6 +47,7 @@ Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
 - API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
+- Frontend command: `npm test --prefix octofit-tracker/frontend` (includes the cross-tier check and requires both tiers' dependencies).
+- Cross-tier command: `npm test --prefix octofit-tracker/frontend -- integration/cross-tier.test.tsx` (install both backend and frontend dependencies first). This starts an isolated in-memory MongoDB and an Express server on an ephemeral loopback port, then renders React against real HTTP responses. The fetch adapter replaces the Vite proxy; it does not test the proxy or a browser.
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`

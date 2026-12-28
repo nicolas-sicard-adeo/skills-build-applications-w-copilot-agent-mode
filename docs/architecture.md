@@ -33,10 +33,13 @@ Record your plan here before editing code.
 - Presentation tier decision:
 - Logic tier decision:
 - Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Render loading, empty, success, and accessible error states for each capability using the shared API client.
+- Logic tier decision: Keep HTTP routes thin and put validation, reference checks, and business behavior in `octofitService`.
+- Data tier decision: Use required Mongoose fields and defaults, with seed upserts that preserve unrelated records.
+- Activity tracking approach: Validate ObjectIds and existing references, compute points from submitted minutes, and store the creation timestamp.
+- Team management approach: Require a name and mascot, default members to an empty array, and validate referenced users.
+- Leaderboard approach: Sum activity points per team and sort by descending total with 1-based ranks.
+- Workout suggestions approach: Match workouts to the user's fitness goal or recent activity type and explain the recommendation.
 
 ## Test plan
 
@@ -44,6 +47,7 @@ Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
 - API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
+- Frontend command: `npm test --prefix octofit-tracker/frontend` (includes the cross-tier check and requires both tiers' dependencies).
+- Cross-tier command: `npm test --prefix octofit-tracker/frontend -- integration/cross-tier.test.tsx` (install both backend and frontend dependencies first). This starts an isolated in-memory MongoDB and an Express server on an ephemeral loopback port, then renders React against real HTTP responses. The fetch adapter replaces the Vite proxy; it does not test the proxy or a browser.
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
